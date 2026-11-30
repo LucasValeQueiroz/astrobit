@@ -135,20 +135,22 @@ button.palette-piece.cat-wait,
   }
 
   .ws-grid-stage {
-    padding: 5px;
-    overflow: hidden;
+    padding: 6px;
+    flex-shrink: 0;
   }
 
   .ws-grid {
-    gap: 2px;
+    gap: 3px;
     max-width: 100%;
   }
 
   .ws-cell {
-    min-height: 0 !important;
+    aspect-ratio: auto !important;
+    height: clamp(26px, 7.4vw, 36px) !important;
+    min-height: 26px !important;
     min-width: 0 !important;
     padding: 0 !important;
-    border-radius: 5px;
-    font-size: clamp(0.7rem, 3.2vw, 1rem) !important;
+    border-radius: 6px;
+    font-size: clamp(0.75rem, 3.4vw, 1rem) !important;
   }
 }

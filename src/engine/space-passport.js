@@ -65,7 +65,7 @@ export function computePilotRank({ stars = 0, badges = 0, labMastered = 0 } = {}
 
 export function buildPassportSummary(
   progress,
-  { lang = 'pt', totalMaxStars = 126, totalBadges = 15, dailyStreak = 0 } = {}
+  { lang = 'pt', totalMaxStars = 144, totalBadges = 16, dailyStreak = 0 } = {}
 ) {
   const stars = getTotalStars(progress);
   const badges = Array.isArray(progress?.unlockedBadges) ? progress.unlockedBadges.length : 0;

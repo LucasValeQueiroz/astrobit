@@ -57,7 +57,7 @@
 
 /* ⏳ Wait Synchronization Puzzle Piece */
 .cat-wait,
-.palette-piece.cat-wait,
+button.palette-piece.cat-wait,
 .puzzle-piece.cat-wait {
   --piece-top: #818cf8;
   --piece-mid: #6366f1;
@@ -85,19 +85,46 @@
   background: rgba(15, 23, 42, 0.85) !important;
 }
 
-/* Global UX Polish (Controls Bar wrap, Galaxy Ribbon fit, Mobile Topbar scroll cue) */
+/* Global UX Polish (Progress Fill, Controls Bar wrap, Galaxy Ribbon fit, Telemetry & Mobile Workshop) */
+.garage-progress-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.2);
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.garage-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8 0%, #a855f7 55%, #facc15 100%);
+  transition: width 0.35s ease;
+}
+
 .controls-bar {
   flex-wrap: wrap !important;
 }
 
 .galaxy-ribbon {
-  gap: 4px;
-  padding: 6px 10px;
+  gap: 3px;
+  padding: 6px 8px;
 }
 
 .galaxy-ribbon .planet-chip {
-  min-width: 68px;
-  padding: 5px 6px;
+  min-width: 62px;
+  padding: 5px 5px;
+}
+
+.planet-aaa-telemetry {
+  font-size: 0.68rem !important;
+  padding: 3px 9px !important;
+  bottom: 5px !important;
+  left: 8px !important;
+  max-width: calc(100% - 16px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 @media (max-width: 640px) {
@@ -105,5 +132,23 @@
     padding-right: 20px;
     -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
     mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+  }
+
+  .ws-grid-stage {
+    padding: 5px;
+    overflow: hidden;
+  }
+
+  .ws-grid {
+    gap: 2px;
+    max-width: 100%;
+  }
+
+  .ws-cell {
+    min-height: 0 !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    border-radius: 5px;
+    font-size: clamp(0.7rem, 3.2vw, 1rem) !important;
   }
 }

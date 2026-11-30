@@ -944,7 +944,8 @@ export function renderEngineLabModal(
       ctx.fillStyle = latestFps >= 50 ? '#4ade80' : '#fb7185';
       ctx.font = '800 9px system-ui, sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText(`PROFILER ${latestFps} FPS`, gx + 4, gy + 10);
+      ctx.textBaseline = 'top';
+      ctx.fillText(`PROFILER ${latestFps} FPS`, gx + 5, gy + 4);
       ctx.restore();
     }
     rafId = requestAnimationFrame(loop);

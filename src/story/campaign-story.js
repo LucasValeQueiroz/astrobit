@@ -14,9 +14,9 @@ export const INTRO_SCENES = [
     titlePt: 'O Farol Solar se Apagou!',
     titleEn: 'The Solar Beacon Went Dark!',
     textPt:
-      'Uma chuva de meteoros atingiu o Farol Solar que protege a Terra — e espalhou todos os Cristais de Energia por 5 mundos distantes da galáxia!',
+      'Uma chuva de meteoros atingiu o Farol Solar que protege a Terra — e espalhou todos os Cristais de Energia por 5 mundos principais e 3 mundos bônus secretos da galáxia!',
     textEn:
-      'A meteor shower struck the Solar Beacon protecting Earth — scattering its Energy Crystals across 5 distant worlds of the galaxy!',
+      'A meteor shower struck the Solar Beacon protecting Earth — scattering its Energy Crystals across 5 main worlds and 3 secret bonus worlds of the galaxy!',
     speakerPt: 'Comandante da Estação Terra',
     speakerEn: 'Earth Station Commander',
   },
@@ -39,12 +39,12 @@ export const INTRO_SCENES = [
     visual: 'galaxy-route',
     badgePt: '🌌 OPERAÇÃO: LUZ DA TERRA',
     badgeEn: '🌌 OPERATION: LIGHT OF EARTH',
-    titlePt: 'Salve a Humanidade em 5 Mundos!',
-    titleEn: 'Save Humanity Across 5 Worlds!',
+    titlePt: 'Salve a Humanidade em 8 Mundos!',
+    titleEn: 'Save Humanity Across 8 Worlds!',
     textPt:
-      'Voe de base em base pela Lua, Planeta das Engrenagens, Cinturão de Lasers, Estação das Funções e Nebulosa do Engenheiro para religar o Farol Solar!',
+      'Voe da Lua até a Nebulosa do Engenheiro para religar o Farol Solar — e depois explore os 3 mundos bônus: Buraco de Minhoca, Planeta Congelado e Gêmeos Cósmicos!',
     textEn:
-      'Fly from base to base across 5 worlds — mastering loops, sensors, functions, and bug hunting — to power the Solar Beacon back up!',
+      'Fly from the Moon to Engineer Nebula to reignite the Solar Beacon — then conquer 3 bonus worlds: Wormhole Dimension, Frozen Planet, and Cosmic Twins!',
     speakerPt: 'AstroBit',
     speakerEn: 'AstroBit',
   },

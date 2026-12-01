@@ -55,10 +55,21 @@ export const CINEMATIC_CLIPS = Object.freeze({
     subtitlePt: 'Nave Estrela-1 cruzando a ponte de fibra óptica iluminada para a Missão 1-5...',
     subtitleEn: 'Starship Estrela-1 crossing the glowing fiber-optic bridge for Mission 1-5...',
   }),
+  'w1-6': Object.freeze({
+    id: 'w1-6',
+    src: 'assets/cinematics/w1-6.mp4',
+    badgePt: '🇯🇵 TANEGASHIMA · JAPÃO',
+    badgeEn: '🇯🇵 TANEGASHIMA SPACEPORT · JAPAN',
+    titlePt: 'Pousando no Japão!',
+    titleEn: 'Landing in Japan!',
+    subtitlePt: 'Nave Estrela-1 atravessando pétalas de cerejeira rumo à pista orbital da Missão 1-6...',
+    subtitleEn: 'Starship Estrela-1 gliding through cherry blossoms to the orbital pad for Mission 1-6...',
+  }),
 });
 
 export const STORY_CINEMATICS = Object.freeze({
   'intro-1': 'assets/cinematics/intro-beacon.mp4',
+  'intro-2': 'assets/cinematics/intro-2.mp4',
   'ending-1': 'assets/cinematics/ending-victory.mp4',
 });
 

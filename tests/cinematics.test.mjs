@@ -32,7 +32,11 @@ test('CINEMATIC_CLIPS entries reference existing MP4 assets and expose bilingual
   assert.equal(getCinematicForLevel('nonexistent-level'), null);
   assert.equal(Object.isFrozen(CINEMATIC_CLIPS), true);
   assert.equal(getStoryCinematicSrc('intro-1'), STORY_CINEMATICS['intro-1']);
+  assert.equal(getStoryCinematicSrc('intro-2'), STORY_CINEMATICS['intro-2']);
   assert.equal(getStoryCinematicSrc('ending-1'), STORY_CINEMATICS['ending-1']);
+  assert.ok(ids.includes('w1-6'), 'Japan Base 1-6 cinematic must be registered');
+  assert.equal(fs.existsSync(path.resolve(process.cwd(), STORY_CINEMATICS['intro-1'])), true);
+  assert.equal(fs.existsSync(path.resolve(process.cwd(), STORY_CINEMATICS['intro-2'])), true);
 });
 
 test('all 6 Planet Earth (World 1) missions define bilingual Before/After robotics lessons', () => {

@@ -16,6 +16,9 @@ test('CINEMATIC_CLIPS entries reference existing MP4 assets and expose bilingual
   const ids = listCinematicLevelIds();
   assert.ok(ids.includes('w1-1'), 'Brazil Base 1-1 cinematic must be registered');
   assert.ok(ids.includes('w1-2'), 'USA Base 1-2 cinematic must be registered');
+  assert.ok(ids.includes('w1-3'), 'Europe Base 1-3 cinematic must be registered');
+  assert.ok(ids.includes('w1-4'), 'Africa Base 1-4 cinematic must be registered');
+  assert.ok(ids.includes('w1-5'), 'China Base 1-5 cinematic must be registered');
 
   for (const id of ids) {
     const clip = getCinematicForLevel(id);

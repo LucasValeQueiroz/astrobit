@@ -12,7 +12,7 @@ import {
   ENDING_SCENES,
   getWorldStory,
   getLevelStory,
-} from '../story/campaign-story.js?v=8.4';
+} from '../story/campaign-story.js?v=8.7';
 import { getTotalStars } from '../storage/progress.js?v=8.1';
 import { FlightCinemaController } from './flight-cinema.js?v=8.1';
 import { getPlanetBiome, getRegionForLevel } from '../story/planet-biomes.js?v=8.1';

@@ -1,7 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   WORLD_THEMES,
+  SOUNDTRACK_TRACKS,
+  WORLD_SOUNDTRACKS,
+  getSoundtrackForWorld,
   getThemeForWorld,
   computeStepIntervalMs,
   SpaceMusicEngine,
@@ -28,4 +33,17 @@ test('SpaceMusicEngine toggles mute and safely no-ops without Web Audio', () => 
   engine.setTempoState({ turbo: true, running: true });
   engine.stop();
   assert.equal(engine.toggleMute(), true);
+});
+
+test('WORLD_SOUNDTRACKS maps all 8 worlds to existing studio soundtrack files', () => {
+  assert.ok(SOUNDTRACK_TRACKS.exploration.src.endsWith('.mp4'));
+  assert.ok(SOUNDTRACK_TRACKS.action.src.endsWith('.mp4'));
+  for (let w = 1; w <= 8; w++) {
+    const track = getSoundtrackForWorld(w);
+    assert.ok(track && track.src, `World ${w} must map to a soundtrack`);
+    const fullPath = path.resolve(process.cwd(), track.src);
+    assert.equal(fs.existsSync(fullPath), true, `Missing soundtrack file: ${track.src}`);
+    assert.ok(fs.statSync(fullPath).size > 100_000, `Soundtrack file seems empty: ${track.src}`);
+  }
+  assert.equal(Object.isFrozen(WORLD_SOUNDTRACKS), true);
 });

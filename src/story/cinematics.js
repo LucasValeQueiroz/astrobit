@@ -25,6 +25,36 @@ export const CINEMATIC_CLIPS = Object.freeze({
     subtitlePt: 'Nave Estrela-1 alinhando nas torres espaciais para a Missão 1-2...',
     subtitleEn: 'Starship Estrela-1 aligning with the spaceport towers for Mission 1-2...',
   }),
+  'w1-3': Object.freeze({
+    id: 'w1-3',
+    src: 'assets/cinematics/w1-3.mp4',
+    badgePt: '🇪🇺 KOUROU · EUROPA',
+    badgeEn: '🇪🇺 KOUROU SPACEPORT · EUROPE',
+    titlePt: 'Pousando na Europa!',
+    titleEn: 'Landing in Europe!',
+    subtitlePt: 'AstroBit e Drone Faísca descendo nos painéis solares de Kourou para a Missão 1-3...',
+    subtitleEn: 'AstroBit & Spark Drone descending by Kourou’s solar arrays for Mission 1-3...',
+  }),
+  'w1-4': Object.freeze({
+    id: 'w1-4',
+    src: 'assets/cinematics/w1-4.mp4',
+    badgePt: '🌍 OBSERVATÓRIO · ÁFRICA',
+    badgeEn: '🌍 SAVANNA OBSERVATORY · AFRICA',
+    titlePt: 'Chegando na África!',
+    titleEn: 'Arriving in Africa!',
+    subtitlePt: 'Nave Estrela-1 pousando nos radiotelescópios ao pôr do sol para a Missão 1-4...',
+    subtitleEn: 'Starship Estrela-1 landing by the sunset radio telescopes for Mission 1-4...',
+  }),
+  'w1-5': Object.freeze({
+    id: 'w1-5',
+    src: 'assets/cinematics/w1-5.mp4',
+    badgePt: '🇨🇳 WENCHANG · CHINA',
+    badgeEn: '🇨🇳 WENCHANG SPACEPORT · CHINA',
+    titlePt: 'Pousando na China!',
+    titleEn: 'Landing in China!',
+    subtitlePt: 'Nave Estrela-1 cruzando a ponte de fibra óptica iluminada para a Missão 1-5...',
+    subtitleEn: 'Starship Estrela-1 crossing the glowing fiber-optic bridge for Mission 1-5...',
+  }),
 });
 
 export const STORY_CINEMATICS = Object.freeze({

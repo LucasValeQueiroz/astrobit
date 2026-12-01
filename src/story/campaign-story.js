@@ -11,42 +11,42 @@ export const INTRO_SCENES = [
     visual: 'earth-alert',
     badgePt: '🚨 TRANSMISSÃO URGENTE DA TERRA',
     badgeEn: '🚨 URGENT TRANSMISSION FROM EARTH',
-    titlePt: 'O Farol Solar se Apagou!',
-    titleEn: 'The Solar Beacon Went Dark!',
+    titlePt: 'O Vírus Glitch Apagou o Farol Solar!',
+    titleEn: 'Virus Glitch Shut Down the Solar Beacon!',
     textPt:
-      'Uma chuva de meteoros atingiu o Farol Solar que protege a Terra — e espalhou todos os Cristais de Energia por 5 mundos principais e 3 mundos bônus secretos da galáxia!',
+      'Um travesso enxame do Vírus Glitch invadiu o Farol Solar que protege a Terra — espalhando todos os Cristais de Energia por 5 mundos principais e 3 mundos bônus secretos da galáxia!',
     textEn:
-      'A meteor shower struck the Solar Beacon protecting Earth — scattering its Energy Crystals across 5 main worlds and 3 secret bonus worlds of the galaxy!',
-    speakerPt: 'Comandante da Estação Terra',
-    speakerEn: 'Earth Station Commander',
+      'A mischievous Virus Glitch swarm invaded the Solar Beacon protecting Earth — scattering all Energy Crystals across 5 main worlds and 3 secret bonus worlds of the galaxy!',
+    speakerPt: 'Comandante Aurora · Estação Terra',
+    speakerEn: 'Commander Aurora · Earth Station',
   },
   {
     id: 'intro-2',
     visual: 'ship-ready',
     badgePt: '🚀 NAVE ESTRELA-1 PRONTA',
     badgeEn: '🚀 STARSHIP ESTRELA-1 READY',
-    titlePt: 'AstroBit Precisa de Você!',
-    titleEn: 'AstroBit Needs You!',
+    titlePt: 'AstroBit e Drone Faísca Precisam de Você!',
+    titleEn: 'AstroBit & Spark Drone Need You!',
     textPt:
-      'O robô AstroBit já está a bordo da nave Estrela-1! Mas ele só sabe voar e explorar as bases se VOCÊ montar o quebra-cabeça de comandos dele.',
+      'O robô AstroBit e seu fiel Drone Faísca já estão a bordo da Nave Estrela-1! Mas eles só conseguem explorar cada base e vencer o Vírus Glitch se VOCÊ montar o quebra-cabeça de comandos.',
     textEn:
-      'AstroBit is already aboard starship Estrela-1! But he can only explore each planet base if YOU snap his coding puzzle pieces together.',
-    speakerPt: 'AstroBit',
-    speakerEn: 'AstroBit',
+      'AstroBit and his loyal Spark Drone are already aboard Starship Estrela-1! But they can only explore each base and outsmart Virus Glitch if YOU snap their coding puzzle pieces together.',
+    speakerPt: 'AstroBit & Drone Faísca',
+    speakerEn: 'AstroBit & Spark Drone',
   },
   {
     id: 'intro-3',
     visual: 'galaxy-route',
     badgePt: '🌌 OPERAÇÃO: LUZ DA TERRA',
     badgeEn: '🌌 OPERATION: LIGHT OF EARTH',
-    titlePt: 'Salve a Humanidade em 8 Mundos!',
-    titleEn: 'Save Humanity Across 8 Worlds!',
+    titlePt: 'Salve a Humanidade — e Descubra o Segredo!',
+    titleEn: 'Save Humanity — and Uncover the Secret!',
     textPt:
-      'Decole das bases espaciais da Terra até a Nebulosa do Engenheiro para religar o Farol Solar — e depois explore os 3 mundos bônus: Buraco de Minhoca, Planeta Congelado e Gêmeos Cósmicos!',
+      'Decole das 6 bases espaciais da Terra até a Nebulosa do Engenheiro para religar o Farol Solar — e siga as pistas misteriosas até os 3 mundos bônus para resgatar a irmã gêmea AstroByte!',
     textEn:
-      'Launch from Earth’s spaceports all the way to Engineer Nebula to reignite the Solar Beacon — then conquer 3 bonus worlds: Wormhole Dimension, Frozen Planet, and Cosmic Twins!',
-    speakerPt: 'AstroBit',
-    speakerEn: 'AstroBit',
+      'Launch from Earth’s 6 spaceports all the way to Engineer Nebula to reignite the Solar Beacon — and follow the mysterious clues into 3 bonus worlds to rescue twin robot AstroByte!',
+    speakerPt: 'Comandante Aurora',
+    speakerEn: 'Commander Aurora',
   },
 ];
 
@@ -59,21 +59,21 @@ export const ENDING_SCENES = [
     titlePt: 'O Farol Solar Acendeu!!',
     titleEn: 'The Solar Beacon Is Lit!!',
     textPt:
-      'O último cristal encaixou no reator da Nebulosa! Um feixe gigante de luz dourada cruzou toda a galáxia de volta para o nosso planeta!',
+      'O último cristal encaixou no reator da Nebulosa e expulsou o Vírus Glitch! Um feixe gigante de luz dourada cruzou toda a galáxia de volta para o nosso planeta!',
     textEn:
-      'The final crystal locked into the Nebula reactor! A giant beam of golden starlight raced across the galaxy straight back to Earth!',
+      'The final crystal locked into the Nebula reactor and banished Virus Glitch! A giant beam of golden starlight raced across the galaxy straight back to Earth!',
   },
   {
     id: 'ending-2',
     visual: 'earth-saved',
     badgePt: '🌍 A HUMANIDADE ESTÁ SALVA!',
     badgeEn: '🌍 HUMANITY IS SAVED!',
-    titlePt: 'A Terra Brilha de Novo!',
-    titleEn: 'Earth Shines Bright Again!',
+    titlePt: 'A Terra Brilha — e um Sinal Secreto Surge!',
+    titleEn: 'Earth Shines — and a Secret Signal Appears!',
     textPt:
-      'O céu da Terra voltou a ficar azul e brilhante! Pessoas do mundo inteiro olham para o espaço comemorando o retorno heroico da Nave Estrela-1!',
+      'A Comandante Aurora e o mundo inteiro comemoram o retorno da Nave Estrela-1! Mas no radar do Drone Faísca surge um sinal rosa-ciano além do Buraco de Minhoca: é a irmã gêmea AstroByte pedindo resgate!',
     textEn:
-      'Earth’s skies are bright and safe again! People around the whole planet look up and cheer for the heroic crew of starship Estrela-1!',
+      'Commander Aurora and the whole world cheer for Starship Estrela-1! Suddenly Spark Drone’s radar picks up a pink-cyan signal beyond the Wormhole: twin robot AstroByte needs rescue!',
   },
   {
     id: 'ending-3',
@@ -83,9 +83,9 @@ export const ENDING_SCENES = [
     titlePt: 'Parabéns, Engenheiro(a) Espacial!',
     titleEn: 'Congratulations, Space Engineer!',
     textPt:
-      'Você e o AstroBit dominaram Sequências, Loops, Sensores, Funções e Caça ao Bug — e salvaram a humanidade usando o poder da programação!',
+      'Você, o AstroBit e o Drone Faísca dominaram Sequências, Loops, Sensores, Funções e Caça ao Bug — e agora os 3 Mundos Bônus aguardam pela Operação Resgate da AstroByte!',
     textEn:
-      'You and AstroBit mastered Sequences, Loops, Sensors, Functions, and Bug Hunting — saving humanity with the superpower of coding!',
+      'You, AstroBit, and Spark Drone mastered Sequences, Loops, Sensors, Functions, and Bug Hunting — and now 3 Bonus Worlds await for Operation Rescue AstroByte!',
   },
 ];
 
@@ -133,9 +133,9 @@ export const WORLD_STORIES = {
     planetDark: '#b45309',
     ringColor: '#fde68a',
     arrivalPt:
-      'Bem-vindo ao Planeta das Engrenagens! Para atravessar a galáxia mais rápido, precisamos montar o Chip 🔁 Repetir no motor da Estrela-1!',
+      'Comandante Aurora na escuta! O Vírus Glitch travou o Planeta das Engrenagens! Monte o Chip 🔁 Repetir no motor da Estrela-1 para destravar as fábricas e acelerar no hiperespaço!',
     arrivalEn:
-      'Welcome to Gear Planet! To travel deeper into the galaxy, we need to build the 🔁 Repeat Chip for Estrela-1’s warp engine!',
+      'Commander Aurora on comms! Virus Glitch jammed Gear Planet! Build the 🔁 Repeat Chip for Estrela-1’s warp engine to restart the factories and blast into hyperspace!',
     completedPt:
       'Motor de dobra 100% turbinado! Próxima parada: o perigoso Cinturão de Lasers!',
     completedEn:
@@ -191,9 +191,9 @@ export const WORLD_STORIES = {
     planetDark: '#047857',
     ringColor: '#a7f3d0',
     arrivalPt:
-      'Chegamos à gigante Estação das Funções! Ela guarda o mapa da Nebulosa do Farol Solar. Crie Super-Chips ⚡ F1 e 🌟 F2 para reativar os geradores!',
+      'Chegamos à gigante Estação das Funções! O Drone Faísca detectou uma gravação secreta da irmã gêmea AstroByte no Supercomputador — crie Super-Chips ⚡ F1 e 🌟 F2 para revelar a rota!',
     arrivalEn:
-      'We’ve docked at Function Station! It holds the route to the Solar Beacon Nebula. Program ⚡ F1 and 🌟 F2 Super-Chips to reboot the generators!',
+      'We’ve docked at Function Station! Spark Drone detected a secret recording from twin robot AstroByte inside the Supercomputer — program ⚡ F1 and 🌟 F2 Super-Chips to unlock the route!',
     completedPt:
       'Supercomputador online! As coordenadas da Nebulosa do Engenheiro apareceram no painel da nave!',
     completedEn:
@@ -307,9 +307,9 @@ export const WORLD_STORIES = {
     planetDark: '#701a75',
     ringColor: '#38bdf8',
     arrivalPt:
-      'Conheça a AstroByte! 🤖🩷 Neste sistema binário você programa DOIS robôs rodando ao mesmo tempo — sincronize sinais ⏳ e evite colisões e deadlocks!',
+      'O reencontro épico!! 🤖💙🤝🤖🩷 Encontramos a irmã gêmea AstroByte no Sistema Binário! Programe OS DOIS robôs em paralelo, sincronize sinais ⏳ e sele o último portal do Vírus Glitch!',
     arrivalEn:
-      'Meet AstroByte! 🤖🩷 In this binary system you program TWO robots running in parallel — synchronize signals ⏳ and avoid collisions & deadlocks!',
+      'The epic reunion!! 🤖💙🤝🤖🩷 We found twin robot AstroByte in the Binary System! Program BOTH robots in parallel, synchronize signals ⏳, and seal Virus Glitch’s final portal!',
     completedPt:
       'SINCRONIA PERFEITA!! Você dominou programação paralela como um engenheiro de sistemas distribuídos!',
     completedEn:

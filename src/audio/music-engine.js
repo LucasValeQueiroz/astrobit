@@ -1,8 +1,37 @@
 /**
- * AstroBit Interactive Procedural Space Soundtrack (100% zero-asset Web Audio API).
- * Features 6 distinct musical themes (1 per planet/world), adapts BPM automatically
- * in Turbo mode, and adds an upbeat bass pulse while AstroBit is executing a program!
+ * AstroBit Interactive Space Soundtrack Engine.
+ * Plays original studio soundtrack tracks (`assets/audio/`) mapped per world with
+ * automatic fallback to the 100% zero-asset Web Audio API procedural synthesizer
+ * when offline or unsupported.
  */
+
+export const SOUNDTRACK_TRACKS = Object.freeze({
+  exploration: Object.freeze({
+    id: 'beyond-the-last-orbit',
+    title: 'Beyond the Last Orbit',
+    src: 'assets/audio/beyond-the-last-orbit.mp4',
+  }),
+  action: Object.freeze({
+    id: 'terminal-velocity-run',
+    title: 'Terminal Velocity Run',
+    src: 'assets/audio/terminal-velocity-run.mp4',
+  }),
+});
+
+export const WORLD_SOUNDTRACKS = Object.freeze({
+  1: SOUNDTRACK_TRACKS.exploration,
+  2: SOUNDTRACK_TRACKS.exploration,
+  3: SOUNDTRACK_TRACKS.action,
+  4: SOUNDTRACK_TRACKS.exploration,
+  5: SOUNDTRACK_TRACKS.action,
+  6: SOUNDTRACK_TRACKS.action,
+  7: SOUNDTRACK_TRACKS.exploration,
+  8: SOUNDTRACK_TRACKS.action,
+});
+
+export function getSoundtrackForWorld(worldNumber = 1) {
+  return WORLD_SOUNDTRACKS[worldNumber] || SOUNDTRACK_TRACKS.exploration;
+}
 
 export const WORLD_THEMES = {
   // World 1: Moon of Crystals — dreamy C major pentatonic arpeggio
@@ -85,6 +114,9 @@ export class SpaceMusicEngine {
     this._timer = null;
     this._ctx = null;
     this._started = false;
+    this._audio = null;
+    this._currentTrackSrc = null;
+    this._useSynthFallback = false;
   }
 
   isMuted() {
@@ -96,7 +128,7 @@ export class SpaceMusicEngine {
     if (this._muted) {
       this.stop();
     } else if (this._started) {
-      this._scheduleNext();
+      this._startActivePlayback();
     }
   }
 
@@ -109,27 +141,94 @@ export class SpaceMusicEngine {
   }
 
   setWorld(worldNumber) {
-    this._world = Number(worldNumber) || 1;
+    const nextWorld = Number(worldNumber) || 1;
+    const changed = nextWorld !== this._world;
+    this._world = nextWorld;
+    if (changed && this._started && !this._muted && !this._useSynthFallback) {
+      this._syncAudioTrack();
+    }
   }
 
   setTempoState({ turbo, running } = {}) {
     if (typeof turbo === 'boolean') this._turbo = turbo;
     if (typeof running === 'boolean') this._running = running;
+    if (this._audio) {
+      try {
+        this._audio.playbackRate = this._turbo ? 1.06 : 1.0;
+      } catch {
+        // Ignore unsupported playbackRate changes
+      }
+    }
   }
 
   unlockAndStart() {
     this._started = true;
     if (this._muted) return;
-    if (!this._ensureContext()) return;
-    if (!this._timer) {
-      this._scheduleNext();
-    }
+    this._startActivePlayback();
   }
 
   stop() {
     if (this._timer) {
       clearTimeout(this._timer);
       this._timer = null;
+    }
+    if (this._audio) {
+      try {
+        this._audio.pause();
+      } catch {
+        // Safe no-op
+      }
+    }
+  }
+
+  _startActivePlayback() {
+    if (!this._useSynthFallback && typeof globalThis.Audio === 'function') {
+      if (this._syncAudioTrack()) return;
+    }
+    if (!this._ensureContext()) return;
+    if (!this._timer) {
+      this._scheduleNext();
+    }
+  }
+
+  _syncAudioTrack() {
+    const AudioCtor = globalThis.Audio;
+    if (typeof AudioCtor !== 'function') return false;
+    const track = getSoundtrackForWorld(this._world);
+    if (!track?.src) return false;
+
+    try {
+      if (!this._audio || this._currentTrackSrc !== track.src) {
+        if (this._audio) {
+          this._audio.pause();
+        }
+        const el = new AudioCtor(track.src);
+        el.loop = true;
+        el.volume = 0.36;
+        el.playbackRate = this._turbo ? 1.06 : 1.0;
+        el.addEventListener?.('error', () => {
+          this._useSynthFallback = true;
+          if (this._started && !this._muted) {
+            this._startActivePlayback();
+          }
+        });
+        this._audio = el;
+        this._currentTrackSrc = track.src;
+      }
+      const p = this._audio.play?.();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          // Autoplay blocked or offline -> gracefully fall back to Web Audio synth
+          this._useSynthFallback = true;
+          if (this._started && !this._muted && this._ensureContext() && !this._timer) {
+            this._scheduleNext();
+          }
+        });
+      }
+      return true;
+    } catch {
+      this._useSynthFallback = true;
+      return false;
     }
   }
 

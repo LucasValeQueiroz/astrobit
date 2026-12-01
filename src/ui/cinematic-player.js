@@ -4,7 +4,7 @@
  * optional unmute toggle, Skip button, and instant fallback on offline/error/reduced-motion.
  */
 
-import { getCinematicForLevel } from '../story/cinematics.js?v=8.5';
+import { getCinematicForLevel } from '../story/cinematics.js?v=8.6';
 
 function escapeHtml(text) {
   return String(text ?? '')

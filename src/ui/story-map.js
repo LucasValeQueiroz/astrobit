@@ -5,14 +5,14 @@
  * smoothly between bases and worlds!
  */
 
-import { CAMPAIGN_WORLDS } from '../levels/index.js?v=8.1';
-import { WORLD_PALETTES } from '../renderer/robot-skins.js?v=8.1';
+import { CAMPAIGN_WORLDS } from '../levels/index.js?v=8.4';
+import { WORLD_PALETTES } from '../renderer/robot-skins.js?v=8.4';
 import {
   INTRO_SCENES,
   ENDING_SCENES,
   getWorldStory,
   getLevelStory,
-} from '../story/campaign-story.js?v=8.1';
+} from '../story/campaign-story.js?v=8.4';
 import { getTotalStars } from '../storage/progress.js?v=8.1';
 import { FlightCinemaController } from './flight-cinema.js?v=8.1';
 import { getPlanetBiome, getRegionForLevel } from '../story/planet-biomes.js?v=8.1';
@@ -577,11 +577,6 @@ export function renderGalaxyJourneyMap(
 
         <!-- GALAXY ROUTE RIBBON -->
         <div class="galaxy-ribbon">
-          <div class="galaxy-endpoint ${earthSaved ? 'earth-saved' : ''}" title="Terra">
-            <span class="endpoint-icon">🌍</span>
-            <span class="endpoint-label">${escapeHtml(t(lang, 'story.earthLabel'))}</span>
-          </div>
-          <span class="galaxy-link" aria-hidden="true"></span>
           ${planetsHtml}
           <span class="galaxy-link" aria-hidden="true"></span>
           <div class="galaxy-endpoint ${earthSaved ? 'beacon-lit' : ''}" title="Farol Solar">

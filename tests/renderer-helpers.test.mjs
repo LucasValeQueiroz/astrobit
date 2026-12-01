@@ -20,7 +20,7 @@ test('robot skins unlock progressively by stars earned and fall back safely', ()
   assert.equal(getUnlockedSkins(80).length, 7);
   assert.equal(getUnlockedSkins(100).length, 8);
   assert.equal(getWorldPalette(7).nameEn, 'Frozen Planet');
-  assert.equal(getWorldPalette(99).nameEn, 'Moon of Crystals');
+  assert.equal(getWorldPalette(99).nameEn, 'Planet Earth');
 });
 
 test('ParticleSystem spawns, ages, and expires particles cleanly', () => {

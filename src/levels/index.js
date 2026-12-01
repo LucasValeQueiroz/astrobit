@@ -14,9 +14,9 @@ import { WORLD_8_LEVELS } from './world8-gemeos.js?v=7.6';
 export const CAMPAIGN_WORLDS = [
   {
     world: 1,
-    icon: '🌙',
-    namePt: 'Lua dos Cristais',
-    nameEn: 'Moon of Crystals',
+    icon: '🌍',
+    namePt: 'Planeta Terra',
+    nameEn: 'Planet Earth',
     conceptPt: 'Sequência & Curvas',
     conceptEn: 'Sequences & Turns',
     levels: WORLD_1_LEVELS,

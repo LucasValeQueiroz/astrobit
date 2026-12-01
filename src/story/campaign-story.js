@@ -42,9 +42,9 @@ export const INTRO_SCENES = [
     titlePt: 'Salve a Humanidade em 8 Mundos!',
     titleEn: 'Save Humanity Across 8 Worlds!',
     textPt:
-      'Voe da Lua até a Nebulosa do Engenheiro para religar o Farol Solar — e depois explore os 3 mundos bônus: Buraco de Minhoca, Planeta Congelado e Gêmeos Cósmicos!',
+      'Decole das bases espaciais da Terra até a Nebulosa do Engenheiro para religar o Farol Solar — e depois explore os 3 mundos bônus: Buraco de Minhoca, Planeta Congelado e Gêmeos Cósmicos!',
     textEn:
-      'Fly from the Moon to Engineer Nebula to reignite the Solar Beacon — then conquer 3 bonus worlds: Wormhole Dimension, Frozen Planet, and Cosmic Twins!',
+      'Launch from Earth’s spaceports all the way to Engineer Nebula to reignite the Solar Beacon — then conquer 3 bonus worlds: Wormhole Dimension, Frozen Planet, and Cosmic Twins!',
     speakerPt: 'AstroBit',
     speakerEn: 'AstroBit',
   },
@@ -96,23 +96,23 @@ export const WORLD_STORIES = {
   1: {
     world: 1,
     galaxyPos: { x: 145, y: 120 },
-    sectorPt: 'Setor 1 · Órbita da Terra',
-    sectorEn: 'Sector 1 · Earth Orbit',
+    sectorPt: 'Setor 1 · Planeta Terra',
+    sectorEn: 'Sector 1 · Planet Earth',
     actPt: 'Ato 1 — O Primeiro Sinal',
     actEn: 'Act 1 — The First Signal',
     planetColor: '#38bdf8',
     planetDark: '#1d4ed8',
     ringColor: '#7dd3fc',
     arrivalPt:
-      'A nave Estrela-1 chegou à Lua dos Cristais! Os primeiros cristais do Farol Solar caíram nestas 6 bases lunares. Vamos recarregar os propulsores da nave!',
+      'A missão começa aqui no Planeta Terra! Os primeiros cristais do Farol Solar caíram perto das 6 grandes bases espaciais do mundo (Brasil, EUA, Europa, África, China e Japão). Vamos abastecer os propulsores da nave Estrela-1!',
     arrivalEn:
-      'Starship Estrela-1 reached the Moon of Crystals! The first Solar Beacon crystals landed across 6 lunar bases. Let’s fuel our thrusters!',
+      'The mission begins right here on Planet Earth! The first Solar Beacon crystals landed near 6 real spaceports around the world (Brazil, USA, Europe, Africa, China, and Japan). Let’s fuel starship Estrela-1!',
     completedPt:
-      'Propulsores lunares carregados! A Estrela-1 agora tem força para saltar até o Planeta das Engrenagens!',
+      'Propulsores orbitais carregados! A Estrela-1 agora tem força para decolar da Terra rumo ao Planeta das Engrenagens!',
     completedEn:
-      'Lunar thrusters charged! Estrela-1 now has enough power to warp to Gear Planet!',
-    upgradePt: '🔥 Propulsor Lunar Ativado',
-    upgradeEn: '🔥 Lunar Thruster Unlocked',
+      'Orbital thrusters charged! Estrela-1 now has enough power to launch from Earth toward Gear Planet!',
+    upgradePt: '🔥 Propulsor Orbital Ativado',
+    upgradeEn: '🔥 Orbital Thruster Unlocked',
     baseCoords: [
       { x: 102, y: 192 }, // 1: Brazil (South America)
       { x: 185, y: 98 },  // 2: USA (North America)

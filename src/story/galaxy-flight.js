@@ -5,7 +5,7 @@
  */
 
 export const GALAXY_PLANETS = [
-  { world: 1, x: 0.09, y: 0.62, r: 15, icon: '🌙', color: '#38bdf8', dark: '#1d4ed8', ring: '#7dd3fc' },
+  { world: 1, x: 0.09, y: 0.62, r: 15, icon: '🌍', color: '#38bdf8', dark: '#1d4ed8', ring: '#7dd3fc' },
   { world: 2, x: 0.21, y: 0.36, r: 16, icon: '⚙️', color: '#fbbf24', dark: '#92400e', ring: '#fde047' },
   { world: 3, x: 0.33, y: 0.66, r: 15, icon: '⚡', color: '#f472b6', dark: '#831843', ring: '#fbcfe8' },
   { world: 4, x: 0.45, y: 0.34, r: 16, icon: '🛰️', color: '#34d399', dark: '#065f46', ring: '#a7f3d0' },

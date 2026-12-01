@@ -103,8 +103,8 @@ export const ROBOT_SKINS = [
 
 export const WORLD_PALETTES = {
   1: {
-    namePt: 'Lua dos Cristais',
-    nameEn: 'Moon of Crystals',
+    namePt: 'Planeta Terra',
+    nameEn: 'Planet Earth',
     bgTop: '#0b1026',
     bgBottom: '#1a234e',
     floor: '#253263',

@@ -4,7 +4,7 @@
  * on tablets, cars, or classrooms while always bypassing external Firebase/Google APIs.
  */
 
-const CACHE_NAME = 'astrobit-pwa-v2.13';
+const CACHE_NAME = 'astrobit-pwa-v2.14';
 const CORE_ASSETS = [
   './',
   './index.html',

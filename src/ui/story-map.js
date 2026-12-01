@@ -17,6 +17,7 @@ import { getTotalStars } from '../storage/progress.js?v=8.1';
 import { FlightCinemaController } from './flight-cinema.js?v=8.1';
 import { getPlanetBiome, getRegionForLevel } from '../story/planet-biomes.js?v=8.1';
 import { PlanetBiomeRenderer } from './planet-biome-canvas.js?v=8.1';
+import { getCinematicForLevel, getStoryCinematicSrc } from '../story/cinematics.js?v=8.6';
 
 function escapeHtml(text) {
   return String(text ?? '')
@@ -266,6 +267,12 @@ export function renderStoryCinematic(
         : t(lang, 'story.btnLaunchShip')
       : t(lang, 'story.btnNextScene');
 
+    const storyVideoSrc = getStoryCinematicSrc(sc.id);
+    const fallbackArt = renderSceneArtwork(sc.visual, totalStars);
+    const stageHtml = storyVideoSrc
+      ? `<div class="story-video-stage"><video id="story-slide-video" src="${escapeHtml(storyVideoSrc)}" autoplay loop muted playsinline preload="auto"></video></div>`
+      : fallbackArt;
+
     container.innerHTML = `
       <div class="modal-card story-modal ${mode === 'ending' ? 'story-ending' : ''}">
         <div class="story-top">
@@ -276,7 +283,7 @@ export function renderStoryCinematic(
         </div>
 
         <div class="story-stage">
-          ${renderSceneArtwork(sc.visual, totalStars)}
+          ${stageHtml}
         </div>
 
         <div class="story-copy">
@@ -300,6 +307,13 @@ export function renderStoryCinematic(
       </div>
     `;
     container.classList.remove('hidden');
+    const storyVid = container.querySelector('#story-slide-video');
+    if (storyVid) {
+      storyVid.addEventListener('error', () => {
+        const st = container.querySelector('.story-stage');
+        if (st) st.innerHTML = fallbackArt;
+      });
+    }
   };
 
   paint();
@@ -655,6 +669,29 @@ export function renderGalaxyJourneyMap(
               <strong>${selLevel.isBugHunt ? '🐛 ' : ''}${escapeHtml(selTitle)}</strong>
             </div>
             <p class="mission-deck-story">🤖 ${escapeHtml(selBrief)}</p>
+            ${
+              selStory.beforePt
+                ? (() => {
+                    const isFixed = Number(progress?.starsByLevel?.[selLevel.id] || 0) > 0;
+                    const statusText = isFixed
+                      ? lang === 'en'
+                        ? selStory.afterEn
+                        : selStory.afterPt
+                      : lang === 'en'
+                      ? selStory.beforeEn
+                      : selStory.beforePt;
+                    const lessonText = lang === 'en' ? selStory.lessonEn : selStory.lessonPt;
+                    const hasClip = Boolean(getCinematicForLevel(selLevel.id));
+                    return `
+                      <div class="robotics-status-row">
+                        <span class="robotics-status-pill ${isFixed ? 'after' : 'before'}">${escapeHtml(statusText)}</span>
+                        ${lessonText ? `<span class="robotics-lesson-pill">${escapeHtml(lessonText)}</span>` : ''}
+                        ${hasClip ? `<span class="robotics-lesson-pill">🎬 3D</span>` : ''}
+                      </div>
+                    `;
+                  })()
+                : ''
+            }
             <p class="mission-deck-fact">✨ ${escapeHtml(
               lang === 'en'
                 ? getRegionForLevel(selLevel.world, selLevel.id, selLevel.index - 1).factEn

@@ -27,6 +27,16 @@ export const CINEMATIC_CLIPS = Object.freeze({
   }),
 });
 
+export const STORY_CINEMATICS = Object.freeze({
+  'intro-1': 'assets/cinematics/intro-beacon.mp4',
+  'ending-1': 'assets/cinematics/ending-victory.mp4',
+});
+
+export function getStoryCinematicSrc(sceneId) {
+  if (!sceneId || typeof sceneId !== 'string') return null;
+  return STORY_CINEMATICS[sceneId] || null;
+}
+
 /**
  * Returns the cinematic clip metadata for a given level ID, or `null` if none exists.
  */

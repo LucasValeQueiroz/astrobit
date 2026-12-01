@@ -91,6 +91,7 @@ import { renderPassportModal } from './ui/passport-modal.js?v=6.0';
 import { renderEngineLabModal } from './ui/engine-lab.js?v=5.6';
 import { installTactilePointerDnD } from './ui/touch-dnd.js?v=5.0';
 import { renderStoryCinematic, renderWorldArrivalModal, renderGalaxyJourneyMap } from './ui/story-map.js?v=8.4';
+import { playLevelCinematic } from './ui/cinematic-player.js?v=8.5';
 import { renderWorkshopModal } from './ui/workshop.js?v=5.0';
 import { getLevelStory } from './story/campaign-story.js?v=8.4';
 import { t } from './ui/i18n.js?v=7.6';
@@ -783,7 +784,12 @@ function openJourneyMap({
     flyFromLevelId,
     flyToLevelId,
     warpToWorld,
-    onLaunchLevel: (id) => loadLevel(id, { showArrivalIfNew: true }),
+    onLaunchLevel: (id) => {
+      playLevelCinematic(els.modalBackdrop, id, {
+        lang: lang(),
+        onDone: () => loadLevel(id, { showArrivalIfNew: true }),
+      });
+    },
     onReplayStory: (mode) => openStoryModal(mode, { openMapAfter: true }),
   });
 }

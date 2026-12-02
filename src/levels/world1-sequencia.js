@@ -1,7 +1,8 @@
 /**
- * World 1: Moon of Crystals (Lua dos Cristais) — 6 levels.
- * Uses intuitive 4-direction puzzle blocks (Up, Down, Left, Right) + Collect so
- * young players immediately connect arrows on blocks to movement on the board.
+ * World 1: Planet Earth (Planeta Terra) — 6 themed spaceport levels.
+ * Teaches core programming foundations progressively (Algorithm & Sequence,
+ * Direction & Coordinates, Pattern Recognition, Route Planning, Precision & Bounds,
+ * and Integrated Optimization) across Brazil, USA, Europe, Africa, China, and Japan.
  */
 
 const W1_BLOCKS = ['up', 'down', 'move_left', 'move_right', 'collect'];
@@ -11,10 +12,12 @@ export const WORLD_1_LEVELS = [
     id: 'w1-1',
     world: 1,
     index: 1,
-    titlePt: 'Primeiros Passos',
-    titleEn: 'First Steps',
-    hintPt: 'Encaixe ➡️ Direita, 💎 Coletar e ➡️ Direita no quebra-cabeça, depois aperte ▶️ Rodar!',
-    hintEn: 'Snap ➡️ Right, 💎 Collect, and ➡️ Right into the puzzle, then press ▶️ Run!',
+    titlePt: '🇧🇷 Fusível de Alcântara',
+    titleEn: '🇧🇷 Alcântara Fuse',
+    codingConceptPt: '🧩 Algoritmo & Sequência',
+    codingConceptEn: '🧩 Algorithm & Sequence',
+    hintPt: '🇧🇷 Brasil: encaixe ➡️ Direita, 💎 Coletar e ➡️ Direita na ordem certa para trocar o Fusível Solar!',
+    hintEn: '🇧🇷 Brazil: snap ➡️ Right, 💎 Collect, and ➡️ Right in order to replace the Solar Fuse!',
     firstBlockHint: 'move_right',
     allowedBlocks: W1_BLOCKS,
     rows: [
@@ -33,10 +36,12 @@ export const WORLD_1_LEVELS = [
     id: 'w1-2',
     world: 1,
     index: 2,
-    titlePt: 'Primeira Curva',
-    titleEn: 'First Turn',
-    hintPt: 'Vá para a ➡️ Direita até o cristal, colete e depois desça ⬇️ até a estrela ★!',
-    hintEn: 'Go ➡️ Right to the crystal, collect it, then head ⬇️ Down to the ★ pad!',
+    titlePt: '🇺🇸 Radar de Cabo Canaveral',
+    titleEn: '🇺🇸 Cape Canaveral Radar',
+    codingConceptPt: '🧭 Direção & Coordenadas',
+    codingConceptEn: '🧭 Direction & Coordinates',
+    hintPt: '🇺🇸 EUA: vá ➡️ Direita até o cristal, colete e faça a curva ⬇️ Baixo para calibrar o giroscópio!',
+    hintEn: '🇺🇸 USA: head ➡️ Right to the crystal, collect it, then turn ⬇️ Down to calibrate the gyroscope!',
     firstBlockHint: 'move_right',
     allowedBlocks: W1_BLOCKS,
     rows: [
@@ -59,10 +64,12 @@ export const WORLD_1_LEVELS = [
     id: 'w1-3',
     world: 1,
     index: 3,
-    titlePt: 'Subida Espacial',
-    titleEn: 'Space Climb',
-    hintPt: 'Misture ➡️ Direita e ⬆️ Cima para pegar os 2 cristais pelo caminho!',
-    hintEn: 'Combine ➡️ Right and ⬆️ Up to grab both crystals along the zigzag!',
+    titlePt: '🇪🇺 Painéis de Kourou',
+    titleEn: '🇪🇺 Kourou Solar Steps',
+    codingConceptPt: '🪜 Padrões em Escada',
+    codingConceptEn: '🪜 Staircase Patterns',
+    hintPt: '🇪🇺 Europa: repare no padrão de degraus! Misture ➡️ Direita e ⬆️ Cima para religar os 2 painéis!',
+    hintEn: '🇪🇺 Europe: spot the stair pattern! Combine ➡️ Right and ⬆️ Up to reconnect both solar panels!',
     firstBlockHint: 'move_right',
     allowedBlocks: W1_BLOCKS,
     rows: [
@@ -87,10 +94,12 @@ export const WORLD_1_LEVELS = [
     id: 'w1-4',
     world: 1,
     index: 4,
-    titlePt: 'Desvio da Cratera',
-    titleEn: 'Crater Detour',
-    hintPt: 'Tem uma cratera bloqueando o meio! Suba ⬆️, passe por cima e desça ⬇️ até ★.',
-    hintEn: 'A crater blocks the middle! Go ⬆️ Up, across the top, and ⬇️ Down to ★.',
+    titlePt: '🌍 Desvio na Savana',
+    titleEn: '🌍 Savanna Detour',
+    codingConceptPt: '🗺️ Planejamento de Rota',
+    codingConceptEn: '🗺️ Route Planning',
+    hintPt: '🌍 África: uma rocha bloqueou o cabo do radiotelescópio! Planeje o desvio por cima ⬆️ ➡️ ⬇️.',
+    hintEn: '🌍 Africa: a boulder blocked the radio telescope cable! Plan a smart detour over the top ⬆️ ➡️ ⬇️.',
     firstBlockHint: 'up',
     allowedBlocks: W1_BLOCKS,
     rows: [
@@ -117,10 +126,12 @@ export const WORLD_1_LEVELS = [
     id: 'w1-5',
     world: 1,
     index: 5,
-    titlePt: 'Ponte das Estrelas',
-    titleEn: 'Star Bridge',
-    hintPt: 'Cuidado para não sair dos pisos azuis! Use ⬆️, ➡️ e ⬇️ com atenção.',
-    hintEn: 'Stay on the lit space bridge tiles! Plan your ⬆️, ➡️, and ⬇️ steps carefully.',
+    titlePt: '🇨🇳 Ponte de Wenchang',
+    titleEn: '🇨🇳 Wenchang Fiber Bridge',
+    codingConceptPt: '🎯 Precisão & Limites',
+    codingConceptEn: '🎯 Precision & Bounds',
+    hintPt: '🇨🇳 China: conte cada passo com precisão para não cair da ponte de fibra óptica!',
+    hintEn: '🇨🇳 China: count every step carefully to stay safely on the glowing fiber-optic bridge!',
     firstBlockHint: 'move_right',
     allowedBlocks: W1_BLOCKS,
     rows: [
@@ -147,10 +158,12 @@ export const WORLD_1_LEVELS = [
     id: 'w1-6',
     world: 1,
     index: 6,
-    titlePt: 'Desafio Lunar',
-    titleEn: 'Lunar Challenge',
-    hintPt: 'Use as 4 direções (⬆️ ⬇️ ⬅️ ➡️) para pegar os 3 cristais e pousar na estrela ★!',
-    hintEn: 'Use all 4 directions (⬆️ ⬇️ ⬅️ ➡️) to collect all 3 crystals and reach ★!',
+    titlePt: '🇯🇵 Órbita de Tanegashima',
+    titleEn: '🇯🇵 Tanegashima Orbit',
+    codingConceptPt: '🚀 Otimização & Rota',
+    codingConceptEn: '🚀 Optimization & Routing',
+    hintPt: '🇯🇵 Japão: use as 4 direções no menor caminho para pegar os 3 cristais e liberar a órbita!',
+    hintEn: '🇯🇵 Japan: use all 4 directions along the shortest route to grab all 3 crystals and clear orbit!',
     firstBlockHint: 'move_left',
     allowedBlocks: W1_BLOCKS,
     rows: [

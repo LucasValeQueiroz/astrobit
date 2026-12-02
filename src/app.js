@@ -48,6 +48,7 @@ import { ALL_LEVELS, CAMPAIGN_WORLDS, getLevelById, getNextLevel } from './level
 import { SpaceCanvasRenderer } from './renderer/canvas-renderer.js?v=7.8';
 import { SpaceSoundSynth } from './audio/sound-synth.js?v=7.4';
 import { SpaceMusicEngine } from './audio/music-engine.js?v=8.7';
+import { VoiceNarrator } from './audio/voice-narrator.js?v=8.9';
 import {
   loadProgress,
   saveProgress,
@@ -108,8 +109,10 @@ const els = {
   levelBadge: document.getElementById('level-badge'),
   totalStarsPill: document.getElementById('total-stars-pill'),
   missionTitle: document.getElementById('mission-title'),
+  codingConceptPill: document.getElementById('coding-concept-pill'),
   mascotAvatarBtn: document.getElementById('mascot-avatar-btn'),
   mascotBubble: document.getElementById('mascot-bubble'),
+  btnVoiceReplay: document.getElementById('btn-voice-replay'),
   crystalsPill: document.getElementById('crystals-pill'),
   btnXpQuests: document.getElementById('btn-xp-quests'),
   xpLevelLabel: document.getElementById('xp-level-label'),
@@ -179,6 +182,12 @@ const els = {
 const synth = new SpaceSoundSynth();
 const renderer = new SpaceCanvasRenderer(els.canvas);
 let music = null;
+const voice = new VoiceNarrator({
+  isMuted: () => synth.isMuted(),
+  onDuckMusic: (ducked) => {
+    if (music?.setDucked) music.setDucked(ducked);
+  },
+});
 
 function createEmptyProgram() {
   return { main: [], functions: { F1: [], F2: [] } };
@@ -354,6 +363,11 @@ function updateTopbar() {
     els.missionTitle.textContent = state.level.isBugHunt
       ? `${t(lang(), 'bugHuntBadge')} ${title}`
       : title;
+    if (els.codingConceptPill) {
+      const concept = lang() === 'en' ? state.level.codingConceptEn : state.level.codingConceptPt;
+      els.codingConceptPill.textContent = concept || '';
+      els.codingConceptPill.classList.toggle('hidden', !concept);
+    }
   }
 }
 
@@ -849,6 +863,7 @@ function loadCustomLevel(customLevel) {
   setMascotSay(lang() === 'en' ? state.level.hintEn : state.level.hintPt, 'good');
   renderEditor();
   refreshPreviewPath();
+  voice.play(state.level.id, 'brief', lang());
 }
 
 function loadLevel(levelId, { showArrivalIfNew = false } = {}) {
@@ -899,6 +914,7 @@ function loadLevel(levelId, { showArrivalIfNew = false } = {}) {
   );
   renderEditor();
   refreshPreviewPath();
+  voice.play(state.level.id, 'brief', lang());
 
   if (showArrivalIfNew && state.progress.seenIntro && !state.progress.seenWorlds?.[state.level.world]) {
     state.progress.seenWorlds = {
@@ -1172,6 +1188,7 @@ function showWinOverlay(run) {
 
   setMascotSay(lang() === 'en' ? lvlStory.winEn : lvlStory.winPt, 'good');
   els.winOverlay.classList.remove('hidden');
+  voice.play(state.level.id, 'win', lang());
 }
 
 function renderArcadeHud() {
@@ -1514,6 +1531,12 @@ els.mascotAvatarBtn.addEventListener('click', () => {
     renderer.tileCenterY(renderer.renderY)
   );
   triggerMascotGiggle();
+});
+
+els.btnVoiceReplay?.addEventListener('click', () => {
+  if (!state.level) return;
+  synth.playClick();
+  voice.play(state.level.id, 'brief', lang());
 });
 
 els.btnHint.addEventListener('click', () => {

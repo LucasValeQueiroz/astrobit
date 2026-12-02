@@ -19,7 +19,7 @@
   <link rel="icon" href="assets/icon-512.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="src/css/styles.css?v=8.5" />
   <link rel="stylesheet" href="src/css/world8-twins.css?v=8.5" />
-  <link rel="stylesheet" href="src/css/cinematics.css?v=8.6" />
+  <link rel="stylesheet" href="src/css/cinematics.css?v=8.9" />
 </head>
 <body>
   <header class="topbar">
@@ -55,7 +55,10 @@
     <section class="stage-column">
       <div class="mission-banner">
         <div class="mission-title-row">
-          <h1 id="mission-title">Primeiros Passos</h1>
+          <div class="mission-title-group">
+            <h1 id="mission-title">🇧🇷 Fusível de Alcântara</h1>
+            <span id="coding-concept-pill" class="coding-concept-pill hidden">🧩 Algoritmo &amp; Sequência</span>
+          </div>
           <div class="mission-stats-group">
             <button id="btn-xp-quests" class="xp-level-pill" type="button" title="Nível de Piloto & Missões Relâmpago (Quests)">
               <span id="xp-level-label">⚡ Lv.1</span>
@@ -67,6 +70,7 @@
         <div class="mascot-row">
           <button id="mascot-avatar-btn" class="mascot-avatar-btn" type="button" title="Clique no AstroBit!">🤖</button>
           <div id="mascot-bubble" class="mascot-bubble" role="status" aria-live="polite"></div>
+          <button id="btn-voice-replay" class="voice-replay-btn" type="button" title="Ouvir narração da missão">🎙️</button>
         </div>
       </div>
 
@@ -173,6 +177,6 @@
   <div id="achievement-toast-stack" class="achievement-toast-stack" aria-live="polite"></div>
   <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true"></div>
 
-  <script type="module" src="src/app.js?v=8.7"></script>
+  <script type="module" src="src/app.js?v=8.9"></script>
 </body>
 </html>

@@ -36,6 +36,9 @@ test('CINEMATIC_CLIPS entries reference existing MP4 assets and expose bilingual
   assert.equal(getStoryCinematicSrc('ending-1'), STORY_CINEMATICS['ending-1']);
   assert.ok(ids.includes('w1-6'), 'Japan Base 1-6 cinematic must be registered');
   assert.ok(ids.includes('w2-1'), 'Gear Planet World 2-1 cinematic must be registered');
+  assert.ok(ids.includes('w3-1'), 'Laser Belt World 3-1 cinematic must be registered');
+  assert.ok(ids.includes('w4-1'), 'Function Station World 4-1 cinematic must be registered');
+  assert.ok(ids.includes('w5-1'), 'Engineer Nebula World 5-1 cinematic must be registered');
   assert.ok(ids.includes('w8-1'), 'Cosmic Twins World 8-1 cinematic must be registered');
   assert.equal(fs.existsSync(path.resolve(process.cwd(), STORY_CINEMATICS['intro-1'])), true);
   assert.equal(fs.existsSync(path.resolve(process.cwd(), STORY_CINEMATICS['intro-2'])), true);

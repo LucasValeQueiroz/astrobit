@@ -65,6 +65,26 @@ export const CINEMATIC_CLIPS = Object.freeze({
     subtitlePt: 'Nave Estrela-1 atravessando pétalas de cerejeira rumo à pista orbital da Missão 1-6...',
     subtitleEn: 'Starship Estrela-1 gliding through cherry blossoms to the orbital pad for Mission 1-6...',
   }),
+  'w2-1': Object.freeze({
+    id: 'w2-1',
+    src: 'assets/cinematics/w2-1.mp4',
+    badgePt: '⚙️ PLANETA DAS ENGRENAGENS · MUNDO 2',
+    badgeEn: '⚙️ GEAR PLANET · WORLD 2',
+    titlePt: 'Chegando ao Planeta das Engrenagens!',
+    titleEn: 'Arriving at Gear Planet!',
+    subtitlePt: 'Nave Estrela-1 saindo do túnel de dobra entre engrenagens gigantes para a Missão 2-1...',
+    subtitleEn: 'Starship Estrela-1 emerging from warp between giant golden gears for Mission 2-1...',
+  }),
+  'w8-1': Object.freeze({
+    id: 'w8-1',
+    src: 'assets/cinematics/w8-1.mp4',
+    badgePt: '🤝 GÊMEOS CÓSMICOS · MUNDO 8',
+    badgeEn: '🤝 COSMIC TWINS · WORLD 8',
+    titlePt: 'Reencontro com a AstroByte!',
+    titleEn: 'Reunion with AstroByte!',
+    subtitlePt: 'AstroBit e AstroByte se unem sob duas estrelas binárias para a Missão 8-1...',
+    subtitleEn: 'AstroBit and AstroByte team up beneath twin binary stars for Mission 8-1...',
+  }),
 });
 
 export const STORY_CINEMATICS = Object.freeze({

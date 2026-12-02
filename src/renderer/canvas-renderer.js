@@ -94,6 +94,28 @@ export class SpaceCanvasRenderer {
     this._rafId = null;
     this._lastTime = 0;
     this._elapsed = 0;
+
+    // Illustrated level backdrop cache (World 1 spaceports, etc.)
+    this.backdropMeta = null;
+    this._backdropImg = null;
+    this._backdropCache = new Map();
+  }
+
+  setLevelBackdrop(backdropMeta = null) {
+    this.backdropMeta = backdropMeta || null;
+    if (!backdropMeta?.src || typeof globalThis.Image !== 'function') {
+      this._backdropImg = null;
+      return;
+    }
+    const cached = this._backdropCache.get(backdropMeta.src);
+    if (cached) {
+      this._backdropImg = cached;
+      return;
+    }
+    const img = new globalThis.Image();
+    img.src = backdropMeta.src;
+    this._backdropCache.set(backdropMeta.src, img);
+    this._backdropImg = img;
   }
 
   setSkin(skinId) {
@@ -452,13 +474,29 @@ export class SpaceCanvasRenderer {
     if (!ctx) return;
     const pal = getWorldPalette(this.worldNumber);
 
-    // 1. Deep space backdrop
+    // 1. Deep space backdrop OR illustrated real-world spaceport backdrop
     const grad = ctx.createLinearGradient(0, 0, 0, this.cssHeight);
     grad.addColorStop(0, pal.bgTop);
     grad.addColorStop(1, pal.bgBottom);
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, this.cssWidth, this.cssHeight);
-    this.particles.drawStars(ctx, this._elapsed);
+
+    const hasBackdrop =
+      this._backdropImg && this._backdropImg.complete && this._backdropImg.naturalWidth > 0;
+    if (hasBackdrop) {
+      const img = this._backdropImg;
+      const scale = Math.max(this.cssWidth / img.naturalWidth, this.cssHeight / img.naturalHeight);
+      const dw = img.naturalWidth * scale;
+      const dh = img.naturalHeight * scale;
+      const dx = (this.cssWidth - dw) / 2;
+      const dy = (this.cssHeight - dh) / 2;
+      ctx.drawImage(img, dx, dy, dw, dh);
+      // Soft atmospheric scrim so tiles & robot stay ultra-crisp
+      ctx.fillStyle = 'rgba(7, 13, 32, 0.22)';
+      ctx.fillRect(0, 0, this.cssWidth, this.cssHeight);
+    } else {
+      this.particles.drawStars(ctx, this._elapsed);
+    }
 
     if (!this.worldState) return;
 
@@ -475,8 +513,13 @@ export class SpaceCanvasRenderer {
       ctx.translate(shakeX, shakeY);
     }
 
-    // 2. Grid tiles
+    // 2. Suspended Metallic Sci-Fi Platform Frame (when illustrated backdrop is active)
     const ts = this.tileSize;
+    if (hasBackdrop) {
+      this._drawBoardPlatformFrame(ctx, ts);
+    }
+
+    // 2.1 Grid tiles
     for (let y = 0; y < this.worldState.height; y++) {
       for (let x = 0; x < this.worldState.width; x++) {
         const tile = this.worldState.grid[y][x];
@@ -539,6 +582,97 @@ export class SpaceCanvasRenderer {
     if (this.rewindFx > 0) {
       this._drawRewindFx(ctx);
     }
+  }
+
+  _drawBoardPlatformFrame(ctx, ts) {
+    const bw = this.worldState.width * ts;
+    const bh = this.worldState.height * ts;
+    const pad = Math.max(10, Math.round(ts * 0.22));
+    const fx = this.originX - pad;
+    const fy = this.originY - pad;
+    const fw = bw + pad * 2;
+    const fh = bh + pad * 2;
+    const repaired = this.worldState.crystals.size === 0 || this.winDanceTimer > 0;
+    const accent = repaired ? '#34d399' : this.backdropMeta?.accent || '#38bdf8';
+    const sparkColor = repaired ? '#6ee7b7' : this.backdropMeta?.sparkColor || '#fb7185';
+
+    ctx.save();
+    // Support truss pillars anchoring the metallic board into the spaceport scene
+    const pillarW = Math.max(14, Math.round(ts * 0.26));
+    const pillarXs = [fx + fw * 0.22 - pillarW / 2, fx + fw * 0.78 - pillarW / 2];
+    for (const px of pillarXs) {
+      const py0 = fy + fh - 4;
+      const ph = Math.max(20, this.cssHeight - py0 + 8);
+      ctx.fillStyle = 'rgba(30, 41, 59, 0.9)';
+      ctx.fillRect(px, py0, pillarW, ph);
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
+      ctx.lineWidth = 1.6;
+      ctx.strokeRect(px, py0, pillarW, ph);
+      // Cross-bracing diagonal struts
+      ctx.beginPath();
+      for (let y = py0 + 4; y < py0 + ph; y += 22) {
+        ctx.moveTo(px + 2, y);
+        ctx.lineTo(px + pillarW - 2, y + 18);
+        ctx.moveTo(px + pillarW - 2, y);
+        ctx.lineTo(px + 2, y + 18);
+      }
+      ctx.stroke();
+    }
+
+    // Outer metallic drop shadow
+    ctx.shadowColor = 'rgba(2, 6, 23, 0.72)';
+    ctx.shadowBlur = 22;
+    ctx.shadowOffsetY = 8;
+    roundRectPath(ctx, fx, fy, fw, fh, 18);
+    const frameGrad = ctx.createLinearGradient(fx, fy, fx, fy + fh);
+    frameGrad.addColorStop(0, 'rgba(148, 163, 184, 0.92)');
+    frameGrad.addColorStop(0.5, 'rgba(71, 85, 105, 0.94)');
+    frameGrad.addColorStop(1, 'rgba(30, 41, 59, 0.96)');
+    ctx.fillStyle = frameGrad;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetY = 0;
+
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.stroke();
+
+    // Inner recessed dark circuit bay
+    roundRectPath(ctx, this.originX - 4, this.originY - 4, bw + 8, bh + 8, 12);
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';
+    ctx.fill();
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Corner rivets + live glitch sparks (turning calm emerald when repaired!)
+    const corners = [
+      [fx + 10, fy + 10],
+      [fx + fw - 10, fy + 10],
+      [fx + 10, fy + fh - 10],
+      [fx + fw - 10, fy + fh - 10],
+    ];
+    corners.forEach(([cx, cy], idx) => {
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = accent;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Subtle animated electric spark flicker on corners while fuse/system still needs repair
+      if (!repaired && Math.sin(this._elapsed * 7 + idx * 2.1) > 0.55) {
+        ctx.strokeStyle = sparkColor;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + Math.cos(this._elapsed * 19 + idx) * 9, cy + Math.sin(this._elapsed * 17 + idx) * 9);
+        ctx.stroke();
+      }
+    });
+    ctx.restore();
   }
 
   _drawTimeTrails(ctx, ts) {

@@ -35,8 +35,11 @@ test('CINEMATIC_CLIPS entries reference existing MP4 assets and expose bilingual
   assert.equal(getStoryCinematicSrc('intro-2'), STORY_CINEMATICS['intro-2']);
   assert.equal(getStoryCinematicSrc('ending-1'), STORY_CINEMATICS['ending-1']);
   assert.ok(ids.includes('w1-6'), 'Japan Base 1-6 cinematic must be registered');
+  assert.ok(ids.includes('w2-1'), 'Gear Planet World 2-1 cinematic must be registered');
+  assert.ok(ids.includes('w8-1'), 'Cosmic Twins World 8-1 cinematic must be registered');
   assert.equal(fs.existsSync(path.resolve(process.cwd(), STORY_CINEMATICS['intro-1'])), true);
   assert.equal(fs.existsSync(path.resolve(process.cwd(), STORY_CINEMATICS['intro-2'])), true);
+  assert.equal(fs.existsSync(path.resolve(process.cwd(), STORY_CINEMATICS['ending-1'])), true);
 });
 
 test('all 6 Planet Earth (World 1) missions define bilingual Before/After robotics lessons', () => {

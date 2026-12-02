@@ -204,7 +204,7 @@ export class SpaceMusicEngine {
         }
         const el = new AudioCtor(track.src);
         el.loop = true;
-        el.volume = 0.36;
+        el.volume = this._ducked ? 0.1 : 0.36;
         el.playbackRate = this._turbo ? 1.06 : 1.0;
         el.addEventListener?.('error', () => {
           this._useSynthFallback = true;
@@ -229,6 +229,13 @@ export class SpaceMusicEngine {
     } catch {
       this._useSynthFallback = true;
       return false;
+    }
+  }
+
+  setDucked(ducked) {
+    this._ducked = Boolean(ducked);
+    if (this._audio) {
+      this._audio.volume = this._ducked ? 0.1 : 0.36;
     }
   }
 

@@ -45,7 +45,7 @@ import {
   describeFrame,
 } from './engine/time-machine.js?v=7.7';
 import { ALL_LEVELS, CAMPAIGN_WORLDS, getLevelById, getNextLevel } from './levels/index.js?v=7.6';
-import { SpaceCanvasRenderer } from './renderer/canvas-renderer.js?v=7.8';
+import { SpaceCanvasRenderer } from './renderer/canvas-renderer.js?v=9.0';
 import { SpaceSoundSynth } from './audio/sound-synth.js?v=7.4';
 import { SpaceMusicEngine } from './audio/music-engine.js?v=8.7';
 import { VoiceNarrator } from './audio/voice-narrator.js?v=8.9';
@@ -95,6 +95,7 @@ import { renderStoryCinematic, renderWorldArrivalModal, renderGalaxyJourneyMap }
 import { playLevelCinematic } from './ui/cinematic-player.js?v=8.7';
 import { renderWorkshopModal } from './ui/workshop.js?v=5.0';
 import { getLevelStory } from './story/campaign-story.js?v=8.7';
+import { getLevelBackdrop } from './story/level-backdrops.js?v=9.0';
 import { t } from './ui/i18n.js?v=7.6';
 
 const SPEED_CONFIG = {
@@ -851,6 +852,7 @@ function loadCustomLevel(customLevel) {
   const fresh = createFreshWorld(state.level);
   renderer.setSkin(state.progress.skinId);
   renderer.setDrone(state.progress.droneId);
+  renderer.setLevelBackdrop(getLevelBackdrop(state.level.id));
   renderer.setWorld(fresh, state.level.world);
   state.ghostStep = 0;
   state.levelFailCount = 0;
@@ -897,6 +899,7 @@ function loadLevel(levelId, { showArrivalIfNew = false } = {}) {
   const fresh = createFreshWorld(state.level);
   renderer.setSkin(state.progress.skinId);
   renderer.setDrone(state.progress.droneId);
+  renderer.setLevelBackdrop(getLevelBackdrop(state.level.id));
   renderer.setWorld(fresh, state.level.world);
   state.levelFailCount = 0;
   state.hintTier = 0;
@@ -905,13 +908,17 @@ function loadLevel(levelId, { showArrivalIfNew = false } = {}) {
   updateCrystalsHud(fresh.crystals.size, fresh.totalCrystals);
   updateXpHud();
   updateTopbar();
-  setMascotSay(
-    state.level.isBugHunt
-      ? t(lang(), 'mascot.bugHuntIntro')
-      : lang() === 'en'
-      ? state.level.hintEn
-      : state.level.hintPt
-  );
+  const lvlStory = getLevelStory(state.level.id);
+  const introText = state.level.isBugHunt
+    ? t(lang(), 'mascot.bugHuntIntro')
+    : lvlStory?.beforePt
+    ? lang() === 'en'
+      ? lvlStory.briefEn
+      : lvlStory.briefPt
+    : lang() === 'en'
+    ? state.level.hintEn
+    : state.level.hintPt;
+  setMascotSay(introText);
   renderEditor();
   refreshPreviewPath();
   voice.play(state.level.id, 'brief', lang());

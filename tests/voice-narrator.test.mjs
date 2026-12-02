@@ -28,10 +28,20 @@ test('getVoiceClipPath builds clean bilingual voice paths and VoiceNarrator safe
   narrator.stop();
 });
 
-test('all 6 Planet Earth (World 1) levels include country-themed titles and progressive coding concepts', () => {
+test('all 6 Planet Earth (World 1) levels include country-themed titles, coding concepts, and 24 PT/EN voice MP3s', () => {
   assert.equal(WORLD_1_LEVELS.length, 6);
   for (const lvl of WORLD_1_LEVELS) {
     assert.ok(lvl.codingConceptPt && lvl.codingConceptEn, `${lvl.id} must define codingConceptPt/En`);
     assert.ok(lvl.titlePt && lvl.titleEn, `${lvl.id} must define themed country title`);
+    for (const lang of ['pt', 'en']) {
+      for (const kind of ['brief', 'win']) {
+        const rel = getVoiceClipPath(lvl.id, kind, lang);
+        assert.equal(
+          fs.existsSync(path.resolve(process.cwd(), rel)),
+          true,
+          `Missing voice narration MP3: ${rel}`
+        );
+      }
+    }
   }
 });
